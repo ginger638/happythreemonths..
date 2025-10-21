@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 3 Months Landon</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Press Start 2P', cursive;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffd1dc;
+  animation: bgChange 30s infinite alternate;
+  position: relative;
+}
+
+/* Background animation */
+@keyframes bgChange {
+  0% { background: #ffd1dc; }
+  33% { background: #f7c2ff; }
+  66% { background: #c8f0f7; }
+  100% { background: #ffd1dc; }
+}
+
+/* Texts fade transitions */
+h1, p, .final, .heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  opacity: 0;
+  z-index: 5;
+  transition: opacity 2s ease-in-out;
+}
+
+h1 { font-size: 2em; color: #660033; }
+p { font-size: 1em; line-height: 1.8; color: #cc3366; }
+.final { font-size: 2em; color: #660033; }
+
+.heart {
+  width: 120px;
+  height: 120px;
+  background: #ff4f81;
+  transform: rotate(-45deg);
+  margin-top: -60px;
+  margin-left: -60px;
+  opacity: 0;
+}
+.heart::before, .heart::after {
+  content:'';
+  position:absolute;
+  width:120px;
+  height:120px;
+  background:#ff4f81;
+  border-radius:50%;
+}
+.heart::before{top:-60px; left:0;}
+.heart::after{left:60px; top:0;}
+
+/* Floating pastel hearts from bottom */
+.heartFloat {
+  position:absolute;
+  width:25px;
+  height:25px;
+  background: #ffb3c6;
+  border-radius:50%;
+  opacity:0;
+  z-index:1;
+  animation: floatUp linear infinite, fadeHeart 4s ease-in-out infinite alternate;
+}
+.heartFloat::before,
+.heartFloat::after {
+  content:'';
+  position:absolute;
+  width:25px;
+  height:25px;
+  background:inherit;
+  border-radius:50%;
+}
+.heartFloat::before{top:-12.5px; left:0;}
+.heartFloat::after{left:12.5px; top:0;}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(0.8); opacity:0; }
+  10% { opacity:0.8; }
+  100% { transform: translateY(-20vh) scale(1.2); opacity:0; }
+}
+@keyframes fadeHeart {
+  0% {opacity:0.3;}
+  50% {opacity:0.9;}
+  100% {opacity:0.3;}
+}
+
+@keyframes popHeart {
+  0% { transform: scale(0) rotate(-45deg); opacity:0; }
+  50% { transform: scale(1.2) rotate(-45deg); opacity:1; }
+  100% { transform: scale(1) rotate(-45deg); opacity:1; }
+}
+
+/* Tap to Begin */
+#startScreen {
+  position:absolute;
+  top:0; left:0; width:100%; height:100%;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(6px);
+  display:flex; align-items:center; justify-content:center;
+  flex-direction: column; z-index:50;
+}
+#startScreen button {
+  background:#ff7aa2;
+  border:none; padding:20px 30px; color:white;
+  font-size:1em; font-family:'Press Start 2P', cursive;
+  border-radius:10px; cursor:pointer;
+  box-shadow:0 0 20px #ff7aa2;
+  animation: floatButton 2s infinite alternate;
+  transition: transform 0.3s ease;
+}
+#startScreen button:hover {
+  background:#ff4f81; box-shadow:0 0 30px #ff4f81; transform: scale(1.05);}
+@keyframes floatButton {0%{transform:translateY(0);}100%{transform:translateY(-10px);}}
+</style>
+</head>
+<body>
+
+<div id="startScreen">
+  <button onclick="startExperience()">💖 Tap to Begin 💖</button>
+</div>
+
+<h1>Happy 3 Months Landon</h1>
+
+<p>
+I'm so happy we made it this far, I hope you know we have an eternity to spend together.<br>
+I appreciate and cherish every single second spent with you.<br>
+In the night sky you're like the brightest star I look for.<br>
+I love you to the moon and back.
+</p>
+
+<div class="final">I Love You</div>
+<div class="heart"></div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5d09d3a92f.mp3?filename=romantic-piano-melody-112199.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function createHearts(){
+  const colors=['#ffb3c6','#f7c2ff','#ffd1dc','#c8f0f7','#f7f4c8','#ffd6a5','#a5ffd6'];
+  for(let i=0;i<50;i++){
+    const heart=document.createElement('div');
+    heart.classList.add('heartFloat');
+    heart.style.left=Math.random()*100+'vw';
+    heart.style.width=heart.style.height=(15+Math.random()*25)+'px';
+    heart.style.background=colors[Math.floor(Math.random()*colors.length)];
+    heart.style.animationDuration=(8+Math.random()*6)+'s';
+    heart.style.animationDelay=(Math.random()*5)+'s';
+    document.body.appendChild(heart);
+  }
+}
+
+function startExperience(){
+  document.getElementById('startScreen').style.display='none';
+  const music=document.getElementById('music');
+  music.volume=0.2;
+  music.play();
+
+  createHearts();
+
+  const h1=document.querySelector('h1');
+  const para=document.querySelector('p');
+  const loveText=document.querySelector('.final');
+  const heart=document.querySelector('.heart');
+
+  // Text transitions
+  h1.style.opacity=1;
+  setTimeout(()=>{ h1.style.opacity=0; para.style.opacity=1; }, 5000); 
+  setTimeout(()=>{ para.style.opacity=0; loveText.style.opacity=1; }, 12000); 
+  setTimeout(()=>{ loveText.style.opacity=0; }, 16000); 
+  // Final heart pops 1 second after "I Love You" fades
+  setTimeout(()=>{ heart.style.opacity=1; heart.style.animation="popHeart 2s forwards"; }, 17000); 
+}
+</script>
+
+</body>
+</html>
